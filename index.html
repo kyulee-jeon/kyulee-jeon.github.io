@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kyulee Jeon</title>
   <meta name="author" content="Kyulee Jeon">
-  <meta name="description" content="Ph.D. candidate in Biomedical Systems Informatics at Yonsei University College of Medicine working on multimodal health data interoperability, medical imaging data standardization, and evidence generation for clinical AI.">
+  <meta name="description" content="Ph.D. candidate in Biomedical Systems Informatics at Yonsei University College of Medicine working on medical imaging informatics, multimodal data interoperability, and the real-world evaluation of clinical AI.">
   <meta property="og:title" content="Kyulee Jeon">
-  <meta property="og:description" content="Ph.D. candidate in Biomedical Systems Informatics at Yonsei University College of Medicine working on multimodal health data interoperability, medical imaging data standardization, and evidence generation for clinical AI.">
+  <meta property="og:description" content="Ph.D. candidate in Biomedical Systems Informatics at Yonsei University College of Medicine working on medical imaging informatics, multimodal data interoperability, and the real-world evaluation of clinical AI.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kyulee-jeon.github.io/">
   <meta name="color-scheme" content="dark">
@@ -37,15 +37,23 @@
         <h1>Kyulee Jeon</h1>
         <p class="hero__role">Ph.D. Candidate in Biomedical Systems Informatics, Yonsei University College of Medicine</p>
         <p>
-          I make <strong>multimodal health data interoperable</strong> so that clinical AI can be
-          validated and adopted in routine care, advised by Prof. Seng Chan You. I link multimodal medical images
-          with electronic health records through a <strong>standardized common data model</strong>, and I
-          <strong>generate evidence for clinical AI</strong> through multi-institutional, distributed validation.
+          My research has focused on <strong>medical imaging informatics and multimodal data interoperability</strong>,
+          particularly the integration of medical imaging data with electronic health records.
+          I co-authored the Medical Imaging CDM (MI-CDM), the imaging extension for the OMOP Common Data Model,
+          and have worked on DICOM metadata heterogeneity and distributed AI validation across healthcare institutions.
         </p>
         <p>
-          I am a co-author of the Medical Imaging CDM, the imaging extension for the OMOP Common Data Model,
-          and an active member of the <a href="https://www.ohdsi.org/">OHDSI</a> community and its
-          Medical Imaging Working Group. I expect to graduate in August 2027.
+          Building on this work, I am interested in <strong>understanding when and why clinical AI performance varies</strong>
+          across patient populations and clinical settings. My long-term goal is to generate evidence to support
+          the safe and appropriate use of AI in clinical practice.
+        </p>
+        <p>
+          I am advised by Prof. Seng Chan You and am an active member of the
+          <a href="https://www.ohdsi.org/">OHDSI</a> Medical Imaging Working Group. I expect to graduate in August 2027.
+        </p>
+        <p class="hero__seeking">
+          I am exploring postdoctoral and research opportunities starting in Fall 2027,
+          particularly in clinical AI evaluation and medical imaging informatics.
         </p>
         <p class="link-row">
           <a class="btn" href="mailto:jklee320@yuhs.ac">Email</a>
@@ -62,31 +70,33 @@
       <h2 id="research">Research Interests</h2>
       <div class="research-grid">
         <article class="card">
-          <p class="eyebrow">Data model</p>
-          <h3>Medical Imaging CDM</h3>
-          <p>The imaging extension for OMOP CDM. It links DICOM metadata and image-derived features with standardized clinical data, with provenance.</p>
+          <p class="eyebrow">Data integration</p>
+          <h3>Medical imaging informatics and interoperability</h3>
+          <p>Developing standardized representations of medical images, physiological signals, and electronic health records to support reproducible multimodal research.</p>
           <ul>
-            <li><strong>Review article</strong> &middot; Invest Radiol 2025</li>
             <li><strong>MI-CDM</strong> &middot; J Imaging Inform Med 2024</li>
+            <li><strong>Review article</strong> &middot; Invest Radiol 2025</li>
             <li><strong>DICOM vocabulary</strong> &middot; JAMIA 2025</li>
             <li><strong>FAIR replication study</strong> &middot; J Imaging Inform Med 2026</li>
+            <li><strong>ARKE</strong> &middot; J Biomed Inform 2026</li>
           </ul>
         </article>
         <article class="card">
           <p class="eyebrow">Data quality</p>
-          <h3>Real-world DICOM metadata heterogeneity</h3>
-          <p>How DICOM metadata differ across institutions, and the effect on reproducible research and AI deployment.</p>
+          <h3>Imaging data quality and heterogeneity</h3>
+          <p>Characterizing real-world variation in DICOM metadata and identifying acquisition and reconstruction parameters relevant to imaging AI validation.</p>
           <ul>
             <li><strong>Nationwide network study</strong> &middot; IEEE JBHI (major revision)</li>
+            <li><strong>DICOM attributes for AI validation</strong> &middot; in preparation</li>
           </ul>
         </article>
         <article class="card">
-          <p class="eyebrow">Clinical AI</p>
-          <h3>AI development and validation on standardized data</h3>
-          <p>Distributed validation of imaging AI models across sites, and standardized multimodal data (imaging, ECG, clinical records).</p>
+          <p class="eyebrow">AI evaluation</p>
+          <h3>Clinical AI validation</h3>
+          <p>Implementing distributed AI validation workflows across healthcare institutions. My research interests extend to understanding sources of performance variation and evaluating the generalizability of clinical AI.</p>
           <ul>
-            <li><strong>ARKE</strong> &middot; J Biomed Inform 2026</li>
             <li><strong>STEMI detection</strong> &middot; Ann Emerg Med 2024</li>
+            <li><strong>Multi-institutional ECG-AI validation (MIVA)</strong> &middot; in progress</li>
           </ul>
         </article>
       </div>
@@ -200,10 +210,9 @@
     <section class="section" aria-labelledby="projects">
       <h2 id="projects">Projects</h2>
       <ul class="timeline">
-        <li><strong>Multi-institutional federated network for medical AI validation based on standardized multimodal data</strong><span>Project manager &middot; funded by a Seoul National University donation fund</span><span>Built the same data structure with Seoul National University Hospital and SMG-SNU Boramae Medical Center, and tested the AI validation pipeline across the institutions</span></li>
-        <li><strong>MIMIC-ECG to MI-CDM</strong><span>ETL of MIMIC-IV ECG data into the MI-CDM extension tables &middot; <a href="https://github.com/kyulee-jeon/MIMIC-ECG">github.com/kyulee-jeon/MIMIC-ECG</a></span></li>
-        <li><strong>MIMIC-CXR to MI-CDM</strong><span>ETL of MIMIC chest radiography data into the MI-CDM extension tables &middot; <a href="https://github.com/kyulee-jeon/MIMIC-CXR">github.com/kyulee-jeon/MIMIC-CXR</a></span></li>
+        <li><strong>Multi-Institutional Validation of Clinical AI (MIVA)</strong><span>Project manager &middot; Yonsei University, Seoul National University Hospital, and SMG-SNU Boramae Medical Center &middot; funded by a Seoul National University donation fund</span><span>A multi-institutional study that evaluates publicly available ECG-AI models. Each institution runs the same standardized validation workflow on OMOP CDM and MI-CDM locally and shares only aggregate results.</span></li>
         <li><strong>End-to-end AI validation pipeline on MI-CDM</strong><span>Distributed validation of imaging AI models across sites; case study with chest X-rays of tuberculosis patients</span></li>
+        <li><strong>MIMIC on MI-CDM</strong><span>Integrated approximately 797,000 ECG records and 215,000 chest radiography records from MIMIC into the MI-CDM extension tables, which enables longitudinal linkage with clinical data</span><span><a href="https://github.com/kyulee-jeon/MIMIC-ECG">github.com/kyulee-jeon/MIMIC-ECG</a> &middot; <a href="https://github.com/kyulee-jeon/MIMIC-CXR">github.com/kyulee-jeon/MIMIC-CXR</a></span></li>
         <li><strong>Open-source tools</strong><span><a href="https://github.com/kyulee-jeon/dicom_to_parquet">dicom_to_parquet</a></span></li>
       </ul>
     </section>
