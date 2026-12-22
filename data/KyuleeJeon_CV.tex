@@ -13,6 +13,7 @@
 \usepackage{xcolor,enumitem,titlesec,tabularx,array,microtype}
 \usepackage[hidelinks]{hyperref}
 \definecolor{link}{HTML}{2F6FC4}
+\definecolor{navy}{HTML}{1F3A6E}
 \hypersetup{colorlinks=true,urlcolor=link,linkcolor=link}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -22,6 +23,7 @@
 \setlist[itemize]{leftmargin=1.2em,itemsep=0pt,topsep=3pt,parsep=0pt,label=\textbullet}
 \newcommand{\me}{\underline{\textbf{Kyulee Jeon}}}
 \newcommand{\mes}{\underline{\textbf{Kyulee Jeon}$^*$}}
+\newcommand{\pubgroup}[1]{{\color{navy}\bfseries #1}\par\vspace{1pt}}
 \newcommand{\role}[1]{(\textit{#1})}
 \newcommand{\head}[2]{\textbf{#1}\hfill\textit{#2}\par}
 \newcommand{\subhead}[2]{#1\hfill #2\par}
@@ -45,11 +47,12 @@ Ph.D. Candidate in Biomedical Systems Informatics, Yonsei University College of 
 \vspace{-4pt}
 
 \section{Research Profile}
-My research has focused on \textbf{medical imaging informatics and multimodal data interoperability}, in particular the integration of medical imaging data with electronic health records.
-I co-authored the Medical Imaging CDM (MI-CDM), the imaging extension for OMOP CDM, characterized real-world heterogeneity in DICOM metadata, and implemented standardized workflows for multi-institutional AI validation.
-Building on this work, I am interested in the \textbf{real-world evaluation of clinical AI}: how patient characteristics and data acquisition conditions contribute to variation in model performance across clinical settings.
-My long-term goal is to generate evidence that informs the safe and appropriate use of AI in clinical practice.\par\vspace{2pt}
-\textbf{Research interests:} clinical AI evaluation; medical imaging informatics; multimodal real-world data; model generalizability.\par
+Medical informatics researcher interested in how clinical AI models can be reliably evaluated across heterogeneous healthcare settings.
+My research focuses on \textbf{medical imaging informatics, multimodal data interoperability, and distributed AI validation}.
+I co-authored the Medical Imaging CDM (MI-CDM), the imaging extension for OMOP CDM that integrates medical imaging data with longitudinal clinical records.
+My work includes characterizing the heterogeneity of real-world DICOM metadata, investigating acquisition and reconstruction parameters relevant to AI validation, building standardized multimodal datasets of imaging, ECG, and electronic health records, and implementing distributed validation workflows across institutions.
+Building on this work, I am interested in how differences in patient populations, acquisition conditions, and clinical environments affect AI performance and generalizability, and in generating evidence to inform the appropriate use of clinical AI.\par\vspace{2pt}
+\textbf{Research interests:} medical imaging informatics; multimodal data interoperability; clinical AI evaluation; model generalizability.\par
 \textbf{Expected graduation:} August 2027.
 
 \section{Education}
@@ -60,38 +63,42 @@ My long-term goal is to generate evidence that informs the safe and appropriate 
 \subhead{B.S., Public Health; GPA 4.0/4.5}{Seoul, Korea}
 
 \section{Selected Research Experience}
-\head{Multi-Institutional Validation of Clinical AI (MIVA)}{2025--present}
-\subhead{\textit{Project Manager} \textbar\ Yonsei University, Seoul National University Hospital, and SMG-SNU Boramae Medical Center}{}
-\begin{itemize}
-\item Coordinate a multi-institutional study that evaluates publicly available ECG-AI models at the participating institutions (funded by a Seoul National University donation fund).
-\item Implemented a standardized validation workflow on OMOP CDM and its imaging extension: cohort identification, preprocessing, model inference, and performance evaluation.
-\item Each institution runs the same analytical workflow locally and shares only aggregate results.
-\item Earlier case study of the end-to-end validation pipeline: chest X-rays of tuberculosis patients (OHDSI Global Symposium 2026).
-\end{itemize}
-\vspace{2pt}
 \head{Multimodal Data Interoperability: Imaging Extension for OMOP CDM (MI-CDM)}{2022--present}
 \subhead{Yonsei University, with Johns Hopkins University and the OHDSI Medical Imaging Working Group}{}
+Aim: to represent medical imaging data and clinical data in one standardized data model.\par
 \begin{itemize}
-\item \textbf{MI-CDM} (\textit{co-first author}, J Imaging Inform Med 2024): co-authored the imaging extension for OMOP CDM, which defines standardized representations of imaging events and image-derived features linked to longitudinal clinical records.
-\item \textbf{MIMIC on MI-CDM}: integrated approximately 797,000 ECG records and 215,000 chest radiography records from MIMIC into the extension tables, which enables longitudinal linkage with clinical data.
+\item \textbf{MI-CDM development} (\textit{co-first author}, J Imaging Inform Med 2024): co-authored the imaging extension for OMOP CDM, which defines standardized representations of imaging events and image-derived features linked to longitudinal clinical records.
+\item \textbf{MI-CDM implementation}: implemented MI-CDM on two data sources, the public MIMIC dataset and the data of a tertiary hospital, for ECG and chest radiography. Extracted metadata from the DICOM files and linked them with the existing OMOP CDM data of each source to populate the extension tables, which enables longitudinal linkage of imaging with clinical data. Released the MIMIC conversion code on GitHub (\href{https://github.com/kyulee-jeon/MIMIC-ECG}{MIMIC-ECG}, \href{https://github.com/kyulee-jeon/MIMIC-CXR}{MIMIC-CXR}) so that other institutions can reproduce the implementation.
 \item \textbf{Review article} (\textit{first author}, Invest Radiol 2025): reviews how standardized imaging data, linked with clinical data in a common data model, supports AI development, validation, and reproducibility.
 \end{itemize}
 \vspace{2pt}
-\head{Imaging Data Quality and Heterogeneity}{2024--present}
+\head{DICOM Metadata: Quality, Heterogeneity, and Standardization}{2023--present}
 \subhead{Yonsei University}{}
+Aim: to identify the DICOM metadata that are necessary and sufficient to load MI-CDM, for an efficient ETL of the data model above.\par
 \begin{itemize}
-\item \textbf{Nationwide network study} (\textit{first author}, IEEE Journal of Biomedical and Health Informatics, major revision): analyzed more than 71,000 DICOM instances from 183 healthcare institutions to characterize real-world variation in imaging metadata and the contribution of equipment manufacturers to this variation.
-\item \textbf{DICOM attributes for imaging AI validation} (manuscript in preparation): identifies the acquisition and reconstruction parameters that are relevant to the validation of imaging AI.
+\item \textbf{Nationwide study} (\textit{first author}, IEEE Journal of Biomedical and Health Informatics, major revision): analyzed DICOM metadata of CT, MR, and mammography from 183 healthcare institutions to characterize real-world variation in imaging metadata and the contribution of equipment manufacturers to this variation.
+\item \textbf{DICOM attributes for imaging AI validation} (\textit{manuscript in preparation}): for CT, MR, and mammography, collected from the literature the acquisition and reconstruction parameters that affect imaging AI performance, mapped them back to DICOM attributes, and prioritized the attributes through an expert survey.
 \item \textbf{DICOM compliance assessment}: compliance with mandatory DICOM attributes. Excellence Prize, KOSMI 2024.
+\item \textbf{DICOM metadata in MI-CDM}: pilot study on the integration of DICOM headers into the imaging extension with chest CT data (OHDSI APAC Symposium 2024); co-author of the DICOM vocabulary for OMOP CDM (JAMIA 2025).
+\end{itemize}
+\vspace{2pt}
+\head{Multi-Institutional Validation of Clinical AI}{2025--present}
+\subhead{\textit{Project Manager} \textbar\ Yonsei University, Seoul National University Hospital, and SMG-SNU Boramae Medical Center}{}
+Aim: to validate clinical AI with one standardized pipeline, on the data that MI-CDM standardizes at each institution.\par
+\begin{itemize}
+\item Coordinate a multi-institutional study that evaluates publicly available ECG-AI models at the participating institutions (funded by a Seoul National University donation fund).
+\item Built a standardized \textbf{end-to-end AI validation pipeline on MI-CDM}: because each institution holds its data in the same structure (OMOP CDM and its imaging extension), data retrieval, profiling, preprocessing, and validation run as one standard process. Each institution runs the pipeline locally and shares only aggregate results.
 \end{itemize}
 \vspace{2pt}
 \head{Clinical AI Development and Terminology Standardization}{2022--present}
 \subhead{Yonsei University}{}
+Related work at the two ends of the pipeline: the development of a clinical AI model, and standard examination names to retrieve imaging studies.\par
 \begin{itemize}
 \item \textbf{STEMI detection} (\textit{co-first author}, Ann Emerg Med 2024): deep ensemble ECG model with clinical validation. Excellence Prize, KOSMI 2022.
-\item \textbf{ARKE} (\textit{co-first author}, J Biomed Inform 2026): ontology-driven LLM framework that maps local radiology procedure names to the LOINC/RSNA Radiology Playbook.
+\item \textbf{ARKE} (\textit{co-first author}, J Biomed Inform 2026): ontology-driven LLM framework that maps local radiology procedure names to the LOINC/RSNA Radiology Playbook, so that the same examination can be retrieved at every institution.
 \end{itemize}
 
+\newpage
 \section{Featured Papers}
 \begin{rows}{1.0in}
 \textbf{J Imaging Inform Med 2024} & \textbf{Development of Medical Imaging Data Standardization for Imaging-Based Observational Research: OMOP Common Data Model Extension} \role{co-first author}. Proposes the Medical Imaging CDM: two new tables and two vocabularies that link imaging events and image-derived features with standardized clinical data.\gap
@@ -101,29 +108,29 @@ My long-term goal is to generate evidence that informs the safe and appropriate 
 
 \section{Publications}
 $^*$ denotes equal contribution.\par\vspace{3pt}
-\textbf{Manuscripts Under Review and In Press}\par\vspace{1pt}
+\pubgroup{First or Co-First Author}
 \begin{rows}{1.0in}
 \textbf{IEEE JBHI\newline Major revision} & \textbf{Nationwide Characterization of Real-World DICOM Metadata Heterogeneity in Radiology: A Network Cross-Sectional Study} \role{first author}\lgap
-\textbf{JMIR Med Inform\newline In press} & \textbf{Integrating Pathology Images and Reports Into the OMOP Common Data Model: A Practical Framework Using DICOM Metadata} \role{co-author}
-\end{rows}
-
-\vspace{3pt}
-\textbf{Peer-Reviewed Journal Articles}\par\vspace{1pt}
-\begin{rows}{1.0in}
-\textbf{J Imaging Inform Med 2026} & \textbf{Advancing the FAIRness of Multimodal Imaging Research Through the OMOP MI-CDM Framework: A Case Replication Study in Alzheimer's Disease} \role{co-author}\newline Gabriel L. O. Salvador, Jen Wooyeon Park, Teri Sippel Schmidt, Yiju Park, \me, Seng Chan You, Paul Nagy, Blake Dewey, Alzheimer's Disease Neuroimaging Initiative\newline \href{https://doi.org/10.1007/s10278-026-02146-0}{paper}\lgap
 \textbf{J Biomed Inform 2026} & \textbf{ARKE: An Ontology-Driven Framework for Automated Mapping of Local Radiology Procedure Terms to the LOINC-RadLex Playbook Using Large Language Model} \role{co-first author}\newline Sumin Lee$^*$, \mes, Joon Seok Lim, Yiju Park, Min Seong Kim, Ju Hyun Jin, Chang Hoon Han, Soon Ho Yoon, Seng Chan You\newline \href{https://doi.org/10.1016/j.jbi.2026.105071}{paper}\lgap
 \textbf{J Evid-Based Pract 2026} & \textbf{Evaluating Regional Diversity in Scientific Communication: A Comparative Analysis of COVID-19 Preprints and Peer-Reviewed Publications} \role{co-first author}\newline Dong Hyun Kim$^*$, \mes, Seng Chan You\newline \href{https://doi.org/10.63528/jebp.2026.00007}{paper}\lgap
-\textbf{JAMIA 2025} & \textbf{Breaking Data Silos: Incorporating the DICOM Imaging Standard Into the OMOP CDM to Enable Multimodal Research} \role{co-author}\newline Woo Yeon Park, Teri Sippel Schmidt, Gabriel Salvador, Kevin O'Donnell, Brad Genereaux, \me, Seng Chan You, Blake E. Dewey, Paul Nagy, Alzheimer's Disease Neuroimaging Initiative\newline \href{https://doi.org/10.1093/jamia/ocaf091}{paper}\lgap
 \textbf{Invest Radiol 2025} & \textbf{Advancing Medical Imaging Research Through Standardization: The Path to Rapid Development, Rigorous Validation, and Robust Reproducibility} \role{first author}\newline \me, Woo Yeon Park, Charles E. Kahn Jr., Paul Nagy, Seng Chan You, Soon Ho Yoon\newline \href{https://doi.org/10.1097/RLI.0000000000001106}{paper}\lgap
 \textbf{Ann Emerg Med 2024} & \textbf{Development of Clinically Validated Artificial Intelligence Model for Detecting ST-segment Elevation Myocardial Infarction} \role{co-first author}\newline Sang-Hyup Lee$^*$, \mes, Yong-Joon Lee, Seng Chan You, Seung-Jun Lee, Sung-Jin Hong, Chul-Min Ahn, Jung-Sun Kim, Byeong-Keuk Kim, Young-Guk Ko, Donghoon Choi, Myeong-Ki Hong\newline \href{https://doi.org/10.1016/j.annemergmed.2024.06.004}{paper}\lgap
 \textbf{J Imaging Inform Med 2024} & \textbf{Development of Medical Imaging Data Standardization for Imaging-Based Observational Research: OMOP Common Data Model Extension} \role{co-first author}\newline Woo Yeon Park$^*$, \mes, Teri Sippel Schmidt, Haridimos Kondylakis, Tarik Alkasab, Blake E. Dewey, Seng Chan You, Paul Nagy\newline \href{https://doi.org/10.1007/s10278-024-00982-6}{paper}
 \end{rows}
 
-\newpage
+\vspace{3pt}
+\pubgroup{Co-Author}
+\begin{rows}{1.0in}
+\textbf{JMIR Med Inform 2026} & \textbf{Integrating Pathology Images and Reports Into the OMOP Common Data Model Using DICOM Metadata: Development and Validation Study} \role{co-author}\newline H. Yeom, K. Lee, T. Kim, B. Yu, \me, S. Kim, S. Yang, K. Kim, H.-C. Lee, B. Ryu, Seng Chan You, Soon Ho Yoon\newline \href{https://doi.org/10.2196/98933}{paper}\lgap
+\textbf{J Imaging Inform Med 2026} & \textbf{Advancing the FAIRness of Multimodal Imaging Research Through the OMOP MI-CDM Framework: A Case Replication Study in Alzheimer's Disease} \role{co-author}\newline Gabriel L. O. Salvador, Jen Wooyeon Park, Teri Sippel Schmidt, Yiju Park, \me, Seng Chan You, Paul Nagy, Blake Dewey, Alzheimer's Disease Neuroimaging Initiative\newline \href{https://doi.org/10.1007/s10278-026-02146-0}{paper}\lgap
+\textbf{JAMIA 2025} & \textbf{Breaking Data Silos: Incorporating the DICOM Imaging Standard Into the OMOP CDM to Enable Multimodal Research} \role{co-author}\newline Woo Yeon Park, Teri Sippel Schmidt, Gabriel Salvador, Kevin O'Donnell, Brad Genereaux, \me, Seng Chan You, Blake E. Dewey, Paul Nagy, Alzheimer's Disease Neuroimaging Initiative\newline \href{https://doi.org/10.1093/jamia/ocaf091}{paper}
+\end{rows}
+
 \section{Open-Source Software and Data Contributions}
 \begin{rows}{1.0in}
 \textbf{MIMIC-ECG} & ETL of MIMIC-IV ECG data into the OMOP imaging extension tables. \href{https://github.com/kyulee-jeon/MIMIC-ECG}{github.com/kyulee-jeon/MIMIC-ECG}\gap
 \textbf{MIMIC-CXR} & ETL of MIMIC chest X-ray data into the OMOP imaging extension tables. \href{https://github.com/kyulee-jeon/MIMIC-CXR}{github.com/kyulee-jeon/MIMIC-CXR}\gap
+\textbf{OHDSI2026-Tutorial} & Materials of the Medical Imaging Working Group tutorial (ETL to the OMOP imaging extension), 2026 OHDSI Global Symposium. \href{https://github.com/dr-you-group/OHDSI2026-Tutorial}{github.com/dr-you-group/OHDSI2026-Tutorial}\gap
 \textbf{dicom\_to\_parquet} & Tool that extracts DICOM metadata to Parquet files. \href{https://github.com/kyulee-jeon/dicom_to_parquet}{github.com/kyulee-jeon/dicom\_to\_parquet}
 \end{rows}
 
@@ -163,7 +170,7 @@ Nov 2022 & \textbf{KOSMI}, oral. Development of STEMI Detection Algorithm with 1
 \section{Research Leadership and Teaching}
 \begin{rows}{1.0in}
 Nov 2026 & \textbf{Lead organizer, 2026 OHDSI APAC Datathon}. Prepared a longitudinal multimodal dataset that links clinical records, ECGs, and chest radiographs, and coordinated seven research teams.\gap
-2026 & Tutorial instructor, Medical Imaging Working Group Tutorial (ETL), OHDSI Global Symposium.\gap
+2026 & Tutorial instructor, Medical Imaging Working Group Tutorial (ETL), OHDSI Global Symposium. \href{https://github.com/dr-you-group/OHDSI2026-Tutorial}{github.com/dr-you-group/OHDSI2026-Tutorial}\gap
 2026 & Organizer and instructor, advanced track, Yonsei University College of Medicine Data Bootcamp.\gap
 2026 & Data organizer and instructor, Yonsei University Health System Challenge.\gap
 Nov 2024 & Instructor, ECG data pre-challenge training, Yonsei University Health System Big Data Challenge.\gap
@@ -180,7 +187,7 @@ Oct 2020 & \textbf{Grand Prize for Poster Presentation}. Korean Society for Heal
 
 \section{Professional Service}
 \begin{rows}{1.0in}
-Reviewer & npj Digital Medicine (4), Scientific Reports (2), Scientific Data (2), BMC Medical Imaging (1).\gap
+Peer Review & npj Digital Medicine (4), Scientific Reports (2), Scientific Data (2), BMC Medical Imaging (1).\gap
 Community & Member, OHDSI Medical Imaging Working Group.
 \end{rows}
 

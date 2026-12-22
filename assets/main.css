@@ -125,3 +125,12 @@ p { margin: 0 0 12px; }
 .featured__img--narrow { max-width: 420px; }
 
 .hero__seeking { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: .95rem; }
+
+.pub__group { margin: 26px 0 6px; padding: 7px 14px; border-left: 4px solid #8f9bff; border-radius: 0 8px 8px 0; background: #27337a; color: #fff; font-family: var(--sans); font-size: .95rem; font-weight: 700; letter-spacing: .02em; }
+.pub__group + .pub { border-top: 0; }
+
+/* research cards: work items */
+.card ul.card__work { list-style: disc; padding-left: 18px; margin: 4px 0 4px; font-size: .92rem; }
+.card ul.card__work li { padding: 4px 0; line-height: 1.5; }
+.card ul.card__work li::marker { color: var(--accent); }
+.card__src { display: block; color: var(--muted); font-size: .8rem; font-style: italic; }
